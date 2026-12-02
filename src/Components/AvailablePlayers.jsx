@@ -1,7 +1,7 @@
 import { Flag, UserRound } from "lucide-react";
 import { useState } from "react";
 
-function AvailablePlayers({ player, setCoin, coin }) {
+function AvailablePlayers({ player, setCoin, coin,handleSelectedPlayers }) {
   const {
     image,
     playerName,
@@ -16,6 +16,7 @@ function AvailablePlayers({ player, setCoin, coin }) {
     if (coin - price >= 0) {
       setCoin(coin - price);
       setIsSelected(true);
+handleSelectedPlayers(player)
     } else {
       alert("not enough coin to buy this player!");
     }
@@ -48,7 +49,7 @@ function AvailablePlayers({ player, setCoin, coin }) {
           }}
           disabled={isSelected}
         >
-          {isSelected === true ? "Selected" : "Choose Player"}
+          {isSelected === true ? "Selected" : "Select Player"}
         </button>
       </div>
     </div>

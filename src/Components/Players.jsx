@@ -4,8 +4,14 @@ import SelectedPlayers from "./SelectedPlayers";
 
 function Players({ playersPromise,coin, setCoin }) {
   const [selectedType, setselectedType] = useState("available");
-
   const playerData = use(playersPromise);
+  const totalPlayers = playerData.length;
+
+  //lifting state up to get the anticipated data from one child (AvailablePlayers) to the parent and then share it to the other child (SelectedPlayers) who needed it.
+  const [selectedPlayers, setSelectedPlayers] =  useState([]);
+  const handleSelectedPlayers = (player)=>{
+setSelectedPlayers([...selectedPlayers,player])
+  }
 
   return (
     <div>
@@ -26,7 +32,7 @@ function Players({ playersPromise,coin, setCoin }) {
             className={`btn ${selectedType === "selected" ? "btn-error" : "btn-soft"} mr-2`}
             onClick={() => setselectedType("selected")}
           >
-            Selected(0)
+            Selected({selectedPlayers.length})
           </button>
         </div>
       </div>
@@ -34,11 +40,13 @@ function Players({ playersPromise,coin, setCoin }) {
       {selectedType === "available" ? (
         <div className="grid grid-cols-3 gap-2">
           {playerData.map((player, index) => (
-            <AvailablePlayers coin ={coin}setCoin={setCoin} player={player} key={index} />
+            <AvailablePlayers coin ={coin}setCoin={setCoin} player={player} key={index} handleSelectedPlayers={handleSelectedPlayers}/>
           ))}
         </div>
       ) : (
-        <SelectedPlayers />
+        <SelectedPlayers 
+        totalPlayers={totalPlayers}
+        selectedPlayers={selectedPlayers}/>
       )}
     </div>
   );
