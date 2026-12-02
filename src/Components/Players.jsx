@@ -2,7 +2,7 @@ import { use, useState } from "react";
 import AvailablePlayers from "./AvailablePlayers";
 import SelectedPlayers from "./SelectedPlayers";
 
-function Players({ playersPromise }) {
+function Players({ playersPromise,coin, setCoin }) {
   const [selectedType, setselectedType] = useState("available");
 
   const playerData = use(playersPromise);
@@ -15,7 +15,6 @@ function Players({ playersPromise }) {
             ? "Available Players"
             : "Selected Players ()"}
         </h1>
-
         <div>
           <button
             className={`btn ${selectedType === "available" ? "btn-error" : "btn-soft"} mr-2`}
@@ -35,7 +34,7 @@ function Players({ playersPromise }) {
       {selectedType === "available" ? (
         <div className="grid grid-cols-3 gap-2">
           {playerData.map((player, index) => (
-            <AvailablePlayers player={player} key={index} />
+            <AvailablePlayers coin ={coin}setCoin={setCoin} player={player} key={index} />
           ))}
         </div>
       ) : (

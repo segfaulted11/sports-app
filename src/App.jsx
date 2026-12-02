@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import Navbar from "./Components/Navbar";
 import Players from "./Components/Players";
 
@@ -9,11 +9,12 @@ const fetchPlayer = async()=>{
 
 function App() {
   const playersPromise = fetchPlayer();
+  const [coin,setCoin]= useState(5000);
   return <>
-  <Navbar/>
+  <Navbar coin={coin}/>
   <Suspense fallback={<span className="loading loading-spinner loading-xl"></span>
 }>
-  <Players playersPromise={playersPromise}/>
+  <Players playersPromise={playersPromise} coin={coin} setCoin={setCoin}/>
   </Suspense>
   </>;
 }
